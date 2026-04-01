@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SMASH LIVE | The Operating System for Sports — Premium Edition</title>
+    <!-- Typography: Inter primary, Syne for headlines -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FEFCF7;
+            color: #1C241F;
+            line-height: 1.45;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --green-primary: #1E7846;
+            --green-accent: #44A566;
+            --green-subtle: rgba(30, 120, 70, 0.06);
+            --green-glow: rgba(30, 120, 70, 0.12);
+            --border-soft: #EBF0E6;
+            --card-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 24px 40px -16px rgba(30,120,70,0.15);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 4.2rem;
+            line-height: 1.08;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .text-volt { color: var(--green-primary); }
+        .text-stroke {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--green-primary);
+            font-weight: 800;
+        }
+
+        /* Buttons */
+        .btn-nav {
+            padding: 0.6rem 1.6rem;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-nav.primary {
+            background: var(--green-primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(30,120,70,0.2);
+        }
+        .btn-nav.primary:hover {
+            background: #15663e;
+            transform: translateY(-1px);
+        }
+        .btn-nav.outline {
+            border: 1px solid #D0D9CE;
+            color: #2B352F;
+            background: transparent;
+            margin-right: 0.5rem;
+        }
+        .btn-nav.outline:hover {
+            border-color: var(--green-primary);
+            background: var(--green-subtle);
+        }
+        .btn-lg {
+            padding: 0.9rem 2.2rem;
+            border-radius: 48px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-lg.primary {
+            background: var(--green-primary);
+            color: white;
+            box-shadow: 0 6px 14px rgba(30,120,70,0.2);
+        }
+        .btn-lg.primary:hover {
+            background: #115e39;
+            transform: translateY(-2px);
+        }
+        .btn-lg.black {
+            background: #112017;
+            color: white;
+        }
+
+        /* Navbar - Responsive with Hamburger Menu */
+        .navbar {
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            background: rgba(254, 252, 247, 0.96);
+            backdrop-filter: blur(14px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: #151F19;
+            letter-spacing: -0.02em;
+            flex-shrink: 0;
+            z-index: 1001;
+        }
+        .logo span { color: var(--green-primary); }
+        
+        /* Desktop Navigation */
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #2B352F;
+            z-index: 1001;
+            padding: 0.5rem;
+        }
+        
+        /* Mobile Navigation Overlay */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: #FFFFFF;
+            z-index: 1002;
+            transition: left 0.3s ease;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            padding: 5rem 1.5rem 2rem;
+        }
+        
+        .mobile-nav.active {
+            left: 0;
+        }
+        
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mobile-nav-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #2B352F;
+        }
+        
+        .mobile-nav .nav-item-mobile {
+            display: block;
+            padding: 1rem 0;
+            text-decoration: none;
+            color: #2B352F;
+            font-weight: 500;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        
+        .mobile-dropdown {
+            margin: 0.5rem 0;
+        }
+        
+        .mobile-dropdown-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1rem 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #2B352F;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        
+        .mobile-dropdown-content {
+            display: none;
+            padding-left: 1rem;
+            background: var(--green-subtle);
+            border-radius: 16px;
+            margin: 0.5rem 0;
+        }
+        
+        .mobile-dropdown-content.active {
+            display: block;
+        }
+        
+        .mobile-dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.8rem 1rem;
+            text-decoration: none;
+            color: #2E3A33;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 12px;
+        }
+        
+        .mobile-dropdown-content a ion-icon {
+            font-size: 1.2rem;
+            color: var(--green-primary);
+        }
+        
+        .mobile-nav-actions {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .mobile-nav-actions .btn-nav {
+            text-align: center;
+        }
+        
+        .dropbtn, .nav-item {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .dropbtn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Inter', sans-serif;
+            color: #2B352F;
+            transition: color 0.2s;
+            padding: 0.4rem 0;
+        }
+        .nav-item {
+            text-decoration: none;
+            color: #2B352F;
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-content {
+            position: absolute;
+            top: 2.8rem;
+            left: -1.5rem;
+            background: #FFFFFF;
+            border-radius: 28px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.12);
+            padding: 0.9rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.92) translateY(-8px);
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid var(--border-soft);
+            min-width: 240px;
+            z-index: 100;
+        }
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+        }
+        .dropdown.solutions-drop .dropdown-content {
+            min-width: 580px;
+            padding: 1.2rem;
+        }
+        .mega-two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.3rem;
+        }
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.7rem 1rem;
+            text-decoration: none;
+            color: #2E3A33;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 18px;
+            transition: all 0.25s ease;
+        }
+        .dropdown-content a ion-icon {
+            font-size: 1.25rem;
+            color: var(--green-primary);
+            min-width: 24px;
+        }
+        .dropdown-content a:hover {
+            background: var(--green-subtle);
+            color: var(--green-primary);
+            transform: translateX(6px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+            .nav-actions {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .container {
+                padding: 0 24px;
+            }
+            h1 {
+                font-size: 2.8rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .pane-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .feature-row {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+            .tabs-container {
+                justify-content: flex-start;
+                overflow-x: auto;
+            }
+            .tab-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            .hero-section {
+                padding: 2rem 0 3rem;
+            }
+            .products-section {
+                padding: 2rem 0;
+            }
+            .why-section {
+                padding: 2rem 0 3rem;
+            }
+            .banner-cta {
+                padding: 2.5rem 0;
+            }
+            .banner-cta h2 {
+                font-size: 1.8rem;
+            }
+            .app-section h2 {
+                font-size: 1.5rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-links-group a {
+                width: 100%;
+                text-align: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+            .hero-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* Hero Section */
+        .hero-section { padding: 4rem 0 5rem; }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            background: var(--green-subtle);
+            padding: 0.25rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--green-primary);
+            margin-bottom: 1.6rem;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #506058;
+            margin: 1rem 0 2rem;
+        }
+        .cta-group {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: white;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+        }
+        .dashboard-mockup {
+            background: white;
+            border-radius: 32px;
+            padding: 1rem;
+            border: 1px solid var(--border-soft);
+            position: relative;
+        }
+        .graph-line {
+            height: 100px;
+            background: linear-gradient(135deg, #E6F1DF, #CBE2C2);
+            border-radius: 24px;
+            margin-bottom: 1rem;
+        }
+        .stat-row { display: flex; gap: 0.8rem; }
+        .box {
+            background: #F1F7EC;
+            border-radius: 20px;
+            height: 70px;
+            flex: 1;
+        }
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+        .c1 { top: -12px; right: 12px; }
+        .c2 { bottom: 35px; left: -12px; }
+        .fade-in-up {
+            animation: fadeUp 0.6s ease forwards;
+            opacity: 0;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Tabs Section */
+        .solutions-tabs-section {
+            padding: 4rem 0 5rem;
+            background: linear-gradient(135deg, #F9FCF6 0%, #F5F9F0 100%);
+            border-radius: 48px;
+            margin: 2rem auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .section-header h2 {
+            margin-bottom: 0.5rem;
+        }
+        .section-header p {
+            color: #617A6B;
+            font-size: 1rem;
+        }
+
+        .tab-content-area {
+            background: white;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-soft);
+            margin-bottom: 2rem;
+        }
+        .tab-pane {
+            display: none;
+            padding: 2.5rem;
+            animation: fadeSlideIn 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .tab-pane.active-pane {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pane-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .pane-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1A2C22;
+        }
+        .pane-info .tagline {
+            font-size: 1rem;
+            color: var(--green-primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: -0.2px;
+        }
+        .pane-info p {
+            color: #5F7367;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+        .feature-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: #2E4438;
+        }
+        .feature-list li ion-icon {
+            color: var(--green-primary);
+            font-size: 1.1rem;
+        }
+        .preview-image {
+            background: linear-gradient(145deg, #EFF7EA, #E2EDDA);
+            border-radius: 32px;
+            height: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.1);
+        }
+        .preview-image .mock-icon {
+            font-size: 5rem;
+            color: var(--green-primary);
+            margin-bottom: 1rem;
+        }
+        .cta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 1.5rem;
+            color: var(--green-primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.2s;
+        }
+        .cta-link:hover { gap: 12px; }
+
+        .tabs-container {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 0.6rem;
+            overflow-x: auto;
+            padding: 0.5rem 0.5rem 0.8rem;
+            scrollbar-width: thin;
+        }
+        .tab-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.75rem 1.6rem;
+            background: white;
+            border: 1px solid var(--border-soft);
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #4A5E55;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--green-primary);
+            background: rgba(30, 120, 70, 0.04);
+        }
+        .tab-btn.active {
+            background: var(--green-primary);
+            border-color: var(--green-primary);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* Sponsor Marquee */
+        .trust-strip {
+            background: white;
+            border-top: 1px solid var(--border-soft);
+            border-bottom: 1px solid var(--border-soft);
+            padding: 2rem 0;
+            overflow: hidden;
+        }
+        .trust-strip p {
+            text-align: center;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+            color: #617A6B;
+            font-weight: 600;
+        }
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            width: 100%;
+        }
+        .marquee-track {
+            display: inline-flex;
+            gap: 2.5rem;
+            animation: scrollInfinite 28s linear infinite;
+            align-items: center;
+        }
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #F9FCF6;
+            padding: 0.6rem 2rem;
+            border-radius: 100px;
+            border: 1px solid #ECF2E6;
+        }
+        .marquee-item span {
+            font-weight: 600;
+            color: #3A5447;
+            font-size: 0.9rem;
+        }
+        @keyframes scrollInfinite {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Products Section */
+        .products-section { padding: 4rem 0; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+        .prod-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            border: 1px solid var(--border-soft);
+            transition: all 0.3s;
+        }
+        .prod-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        .icon-box {
+            width: 52px;
+            height: 52px;
+            background: var(--green-subtle);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .icon-box ion-icon { font-size: 1.8rem; color: var(--green-primary); }
+        
+        .app-section {
+            background: linear-gradient(135deg, #F3F9EF 0%, #EAF3E4 100%);
+            border-radius: 48px;
+            margin: 2rem auto 3rem;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .app-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .app-badge img { height: 52px; width: auto; transition: transform 0.2s; }
+        
+        /* Why Section */
+        .why-section {
+            padding: 4rem 0 5rem;
+            background: #FCF9F2;
+            border-radius: 48px 48px 0 0;
+            margin-top: 1rem;
+        }
+        .feature-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 3.5rem 0;
+            align-items: center;
+        }
+        .reverse { direction: rtl; }
+        .reverse .feat-text { direction: ltr; }
+        .feat-text h3 {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--green-primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .feat-text h4 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: 'Syne', sans-serif;
+        }
+        .feat-text p {
+            color: #5F7367;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        .check-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        .check-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.7rem;
+            font-weight: 500;
+        }
+        .feat-visual {
+            background: #ffffff;
+            border-radius: 32px;
+            height: 260px;
+            border: 1px solid #e9efe3;
+            box-shadow: var(--card-shadow);
+        }
+        .v1 { background: linear-gradient(125deg, #DAEFD0, #C0DEB2); }
+        .v2 { background: repeating-linear-gradient(45deg, #E2F0D9, #E2F0D9 12px, #CFE3C3 12px, #CFE3C3 24px); }
+        .v3 { background: radial-gradient(circle at 30% 40%, #D0E6C4, #B6D4A4); }
+        
+        .banner-cta {
+            background: #112017;
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+            border-radius: 48px 48px 0 0;
+        }
+        .banner-cta h2 { font-family: 'Syne', sans-serif; font-size: 2.4rem; }
+        
+        .footer {
+            background: #FEFCF7;
+            padding: 3.5rem 0 2rem;
+            border-top: 1px solid var(--border-soft);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1.2fr 1.2fr;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .ft-col .logo { font-family: 'Syne', sans-serif; font-size: 1.5rem; text-decoration: none; display: inline-block; }
+        .ft-col p { margin-top: 0.8rem; color: #617A6B; font-size: 0.85rem; }
+        .ft-col h5 { font-size: 0.9rem; font-weight: 700; margin-bottom: 1.2rem; color: #1F2C24; }
+        .footer-links-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .footer-links-group a {
+            text-decoration: none;
+            color: #557062;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+            width: fit-content;
+        }
+        .footer-links-group a:hover { color: var(--green-primary); }
+        .social-icons { display: flex; gap: 1.2rem; margin-top: 0.5rem; }
+        .social-icons ion-icon { font-size: 1.4rem; color: #557062; cursor: pointer; transition: color 0.2s; }
+        .social-icons ion-icon:hover { color: var(--green-primary); }
+        .footer-bottom { text-align: center; padding-top: 1.8rem; border-top: 1px solid var(--border-soft); font-size: 0.75rem; color: #8A9B8F; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">SMASH<span>LIVE</span></a>
+        
+        <!-- Desktop Navigation -->
+        <div class="nav-links">
+            <div class="dropdown">
+                <button class="dropbtn">Our Products ⌵</button>
+                <div class="dropdown-content">
+                    <a href="smashliveapp.html"><ion-icon name="phone-portrait-outline"></ion-icon> Smashlive App</a>
+                    <a href="one.html"><ion-icon name="hardware-chip-outline"></ion-icon> Smashlive One</a>
+                    <a href="store.html"><ion-icon name="storefront-outline"></ion-icon> Smashlive Stores</a>
+                    <a href="ads.html"><ion-icon name="megaphone-outline"></ion-icon> Smashlive Ads</a></div></div>
+            <div class="dropdown solutions-drop">
+                <button class="dropbtn">Our Solutions ⌵</button>  
+                <div class="dropdown-content">
+                    <div class="mega-two-column">
+                        <a href="product-tournament.html"><ion-icon name="trophy-outline"></ion-icon> Tournament Management</a>
+                        <a href="product-facility.html"><ion-icon name="business-outline"></ion-icon> Facility Management</a>
+                        <a href="product-game.html"><ion-icon name="game-controller-outline"></ion-icon> Game Manager</a>
+                        <a href="product-finance.html"><ion-icon name="card-outline"></ion-icon> Finance & Payments</a>
+                        <a href="product-analytics.html"><ion-icon name="stats-chart-outline"></ion-icon> Analytics & Insights</a>
+                        <a href="product-trainers.html"><ion-icon name="people-outline"></ion-icon> Trainers Manager</a>
+                        <a href="product-support.html"><ion-icon name="chatbubbles-outline"></ion-icon> Support & Helpdesk</a>
+                        <a href="product-compliance.html"><ion-icon name="shield-checkmark-outline"></ion-icon> Compliance</a>
+                    </div>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">Company ⌵</button>
+                <div class="dropdown-content">
+                    <a href="about.html"><ion-icon name="information-circle-outline"></ion-icon> About Us</a>
+                    <a href="blogs.html"><ion-icon name="newspaper-outline"></ion-icon> Blog</a>
+                    <a href="contact.html"><ion-icon name="mail-outline"></ion-icon> Contact Us</a>
+                </div></div>
+            <a href="pricing.html" class="nav-item">Pricing</a>
+        </div>
+        
+        <div class="nav-actions">
+            <a href="#" class="btn-nav outline">Request Demo</a>
+            <a href="#" class="btn-nav primary">Sign Up</a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <ion-icon name="menu-outline"></ion-icon>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Navigation Overlay -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+<!-- Mobile Navigation Menu -->
+<div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose">
+        <ion-icon name="close-outline"></ion-icon>
+    </button>
+    
+    <div class="mobile-dropdown">
+        <button class="mobile-dropdown-btn" data-dropdown="products">
+            Our Products <ion-icon name="chevron-down-outline"></ion-icon>
+        </button>
+        <div class="mobile-dropdown-content" id="products-dropdown">
+            <a href="smashliveapp.html"><ion-icon name="phone-portrait-outline"></ion-icon> Smashlive App</a>
+            <a href="one.html"><ion-icon name="hardware-chip-outline"></ion-icon> Smashlive One</a>
+            <a href="store.html"><ion-icon name="storefront-outline"></ion-icon> Smashlive Stores</a>
+            <a href="ads.html"><ion-icon name="megaphone-outline"></ion-icon> Smashlive Ads</a>
+        </div>
+    </div>
+    
+    <div class="mobile-dropdown">
+        <button class="mobile-dropdown-btn" data-dropdown="solutions">
+            Our Solutions <ion-icon name="chevron-down-outline"></ion-icon>
+        </button>
+        <div class="mobile-dropdown-content" id="solutions-dropdown">
+            <a href="product-tournament.html"><ion-icon name="trophy-outline"></ion-icon> Tournament Management</a>
+            <a href="product-facility.html"><ion-icon name="business-outline"></ion-icon> Facility Management</a>
+            <a href="product-game.html"><ion-icon name="game-controller-outline"></ion-icon> Game Manager</a>
+            <a href="product-finance.html"><ion-icon name="card-outline"></ion-icon> Finance & Payments</a>
+            <a href="product-analytics.html"><ion-icon name="stats-chart-outline"></ion-icon> Analytics & Insights</a>
+            <a href="product-trainers.html"><ion-icon name="people-outline"></ion-icon> Trainers Manager</a>
+            <a href="product-support.html"><ion-icon name="chatbubbles-outline"></ion-icon> Support & Helpdesk</a>
+            <a href="product-compliance.html"><ion-icon name="shield-checkmark-outline"></ion-icon> Compliance</a>
+        </div>
+    </div>
+    
+    <div class="mobile-dropdown">
+        <button class="mobile-dropdown-btn" data-dropdown="company">
+            Company <ion-icon name="chevron-down-outline"></ion-icon>
+        </button>
+        <div class="mobile-dropdown-content" id="company-dropdown">
+            <a href="about.html"><ion-icon name="information-circle-outline"></ion-icon> About Us</a>
+            <a href="blogs.html"><ion-icon name="newspaper-outline"></ion-icon> Blog</a>
+            <a href="contact.html"><ion-icon name="mail-outline"></ion-icon> Contact Us</a>
+        </div>
+    </div>
+    
+    <a href="pricing.html" class="nav-item-mobile">Pricing</a>
+    
+    <div class="mobile-nav-actions">
+        <a href="#" class="btn-nav outline">Request Demo</a>
+        <a href="#" class="btn-nav primary">Sign Up</a>
+    </div>
+</div>
+
+<header class="hero-section">
+    <div class="container hero-grid">
+        <div class="hero-text fade-in-up">
+            <div class="pill"><span>🏆</span> #1 Sports Tech in India</div>
+            <h1>SIMPLIFY YOUR <br><span class="text-volt">SPORTS BUSINESS.</span></h1>
+            <p>From booking courts to managing massive tournaments. One platform to digitize your venue, engage athletes, and increase revenue.</p>
+            <div class="cta-group"><button class="btn-lg primary">Take a Free Demo</button><div class="rating"><ion-icon name="star"></ion-icon><span><strong>4.9/5</strong> rated by Venue Owners</span></div></div>
+        </div>
+        <div class="hero-visual fade-in-up delay-1"><div class="dashboard-mockup"><div class="graph-line"></div><div class="stat-row"><div class="box"></div><div class="box"></div><div class="box"></div></div><div class="floating-card c1"><ion-icon name="trophy"></ion-icon> Winner Declared!</div><div class="floating-card c2"><ion-icon name="cash"></ion-icon> Revenue: +$4k</div></div></div>
+    </div>
+</header>
+
+<!-- Sponsor Marquee -->
+<div class="trust-strip">
+    <div class="container"><p>POWERING 500+ SPORTS ARENAS ACROSS THE GLOBE</p></div>
+    <div class="marquee-wrapper">
+        <div class="marquee-track">
+            <div class="marquee-item"><span>URBAN ARENA</span></div>
+            <div class="marquee-item"><span>KICKOFF TURF</span></div>
+            <div class="marquee-item"><span>SMASH COURT</span></div>
+            <div class="marquee-item"><span>PRO LEAGUE</span></div>
+            <div class="marquee-item"><span>GAME ON</span></div>
+            <div class="marquee-item"><span>URBAN ARENA</span></div>
+            <div class="marquee-item"><span>KICKOFF TURF</span></div>
+            <div class="marquee-item"><span>SMASH COURT</span></div>
+            <div class="marquee-item"><span>PRO LEAGUE</span></div>
+            <div class="marquee-item"><span>GAME ON</span></div>
+        </div>
+    </div>
+</div>
+
+<section class="solutions-tabs-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Powerful <span class="text-volt">Solutions</span> for Every Need</h2>
+            <p>Explore our comprehensive suite of tools designed to elevate your sports organization</p>
+        </div>
+
+        <div class="tab-content-area" id="tabContentArea">
+            <div class="tab-pane active-pane" id="pane-tournament">
+                <div class="pane-grid"><div class="pane-info"><div class="tagline">🏆 End-to-End Tournament Automation</div><h3>Tournament Management</h3><p>Automated fixtures, bracket generation, live scoring, and real-time leaderboards. Run seamless tournaments from registration to champion announcement.</p><ul class="feature-list"><li><ion-icon name="checkmark-circle"></ion-icon> Automated bracket generation</li><li><ion-icon name="checkmark-circle"></ion-icon> Live scoring & instant updates</li><li><ion-icon name="checkmark-circle"></ion-icon> Player registration & check-in</li></ul><a href="#" class="cta-link">Explore Tournament Features <ion-icon name="arrow-forward-outline"></ion-icon></a></div><div class="preview-image"><div class="mock-icon"><ion-icon name="trophy-outline"></ion-icon></div><p>Smart Bracket Generator</p></div></div>
+            </div>
+            <div class="tab-pane" id="pane-facility"><div class="pane-grid"><div class="pane-info"><div class="tagline">🏢 Complete Venue Control</div><h3>Facility Management</h3><p>Manage courts, slots, equipment inventory, and staff scheduling. Zero double-booking with AI-powered slot optimization.</p><ul class="feature-list"><li><ion-icon name="checkmark-circle"></ion-icon> Smart booking calendar</li><li><ion-icon name="checkmark-circle"></ion-icon> Inventory & equipment tracking</li><li><ion-icon name="checkmark-circle"></ion-icon> Staff shift management</li></ul><a href="#" class="cta-link">Discover Facility Tools <ion-icon name="arrow-forward-outline"></ion-icon></a></div><div class="preview-image"><div class="mock-icon"><ion-icon name="business-outline"></ion-icon></div><p>Real-time Court Availability</p></div></div></div>
+            <div class="tab-pane" id="pane-game"><div class="pane-grid"><div class="pane-info"><div class="tagline">🎮 Live Match Control</div><h3>Game Manager</h3><p>Real-time scorekeeping, match timers, player stats tracking, and live commentary. Professional-grade game management.</p><ul class="feature-list"><li><ion-icon name="checkmark-circle"></ion-icon> Live scoreboard & timer</li><li><ion-icon name="checkmark-circle"></ion-icon> Player statistics tracking</li><li><ion-icon name="checkmark-circle"></ion-icon> Instant match reports</li></ul><a href="#" class="cta-link">View Game Features <ion-icon name="arrow-forward-outline"></ion-icon></a></div><div class="preview-image"><div class="mock-icon"><ion-icon name="game-controller-outline"></ion-icon></div><p>Interactive Scoreboard</p></div></div></div>
+            <div class="tab-pane" id="pane-finance"><div class="pane-grid"><div class="pane-info"><div class="tagline">💰 Smart Financial Operations</div><h3>Finance & Payments</h3><p>Integrated payment gateways, automated invoicing, revenue analytics, and seamless reconciliation.</p><ul class="feature-list"><li><ion-icon name="checkmark-circle"></ion-icon> Multiple payment gateways</li><li><ion-icon name="checkmark-circle"></ion-icon> Automated invoice generation</li><li><ion-icon name="checkmark-circle"></ion-icon> Revenue dashboard & insights</li></ul><a href="#" class="cta-link">Explore Finance Tools <ion-icon name="arrow-forward-outline"></ion-icon></a></div><div class="preview-image"><div class="mock-icon"><ion-icon name="card-outline"></ion-icon></div><p>Revenue Analytics Dashboard</p></div></div></div>
+            <div class="tab-pane" id="pane-analytics"><div class="pane-grid"><div class="pane-info"><div class="tagline">📊 Data-Driven Decisions</div><h3>Analytics & Insights</h3><p>Deep business intelligence, customer behavior analysis, utilization heatmaps, and predictive insights.</p><ul class="feature-list"><li><ion-icon name="checkmark-circle"></ion-icon> Venue utilization heatmaps</li><li><ion-icon name="checkmark-circle"></ion-icon> Customer retention analytics</li><li><ion-icon name="checkmark-circle"></ion-icon> Custom report builder</li></ul><a href="#" class="cta-link">View Analytics Dashboard <ion-icon name="arrow-forward-outline"></ion-icon></a></div><div class="preview-image"><div class="mock-icon"><ion-icon name="stats-chart-outline"></ion-icon></div><p>Real-time Business Intelligence</p></div></div></div>
+            <div class="tab-pane" id="pane-trainers"><div class="pane-grid"><div class="pane-info"><div class="tagline">👥 Coach & Athlete Hub</div><h3>Trainers Manager</h3><p>Schedule coaching sessions, track athlete progress, manage certifications, and streamline communication.</p><ul class="feature-list"><li><ion-icon name="checkmark-circle"></ion-icon> Coach scheduling & availability</li><li><ion-icon name="checkmark-circle"></ion-icon> Athlete progress tracking</li><li><ion-icon name="checkmark-circle"></ion-icon> One-on-one session booking</li></ul><a href="#" class="cta-link">Manage Trainers <ion-icon name="arrow-forward-outline"></ion-icon></a></div><div class="preview-image"><div class="mock-icon"><ion-icon name="people-outline"></ion-icon></div><p>Coach & Athlete Management</p></div></div></div>
+        </div>
+
+        <div class="tabs-container" id="tabsContainer">
+            <button class="tab-btn active" data-tab="tournament"><ion-icon name="trophy-outline"></ion-icon> Tournament</button>
+            <button class="tab-btn" data-tab="facility"><ion-icon name="business-outline"></ion-icon> Facility</button>
+            <button class="tab-btn" data-tab="game"><ion-icon name="game-controller-outline"></ion-icon> Game Manager</button>
+            <button class="tab-btn" data-tab="finance"><ion-icon name="card-outline"></ion-icon> Finance</button>
+            <button class="tab-btn" data-tab="analytics"><ion-icon name="stats-chart-outline"></ion-icon> Analytics</button>
+            <button class="tab-btn" data-tab="trainers"><ion-icon name="people-outline"></ion-icon> Trainers</button>
+        </div>
+    </div>
+</section>
+
+<div class="container"><div class="app-section"><h2 style="font-size: 2rem;">Download the Smashlive App</h2><p>Manage your sports business on the go. Available on iOS and Android.</p><div class="app-badges"><a href="https://apps.apple.com/us/app/smashlive-sports-app/id6759342949" target="_blank" class="app-badge"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store"></a><a href="#" class="app-badge"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" style="height:52px;"></a></div></div></div>
+
+<section class="why-section">
+    <div class="container">
+        <h2 style="text-align:center; margin-bottom: 1rem;">WHY <span class="text-volt">SMASHLIVE?</span></h2>
+        <div class="feature-row">
+            <div class="feat-text"><h3>01. ZERO PAPERWORK</h3><h4>Digitize Your Entire Venue</h4><p>Stop using diaries and WhatsApp groups to manage bookings. Our AI-driven slot engine ensures zero double bookings and automated payment collection.</p><ul class="check-list"><li><ion-icon name="checkmark-circle"></ion-icon> Automated Invoicing</li><li><ion-icon name="checkmark-circle"></ion-icon> WhatsApp Confirmations</li></ul></div>
+            <div class="feat-visual v1"></div>
+        </div>
+        <div class="feature-row reverse">
+            <div class="feat-text"><h3>02. GAMIFICATION</h3><h4>Turn Players into Fans</h4><p>We don't just manage games; we record them. Every goal, every point is tracked. Give your players a professional profile they can share.</p><ul class="check-list"><li><ion-icon name="checkmark-circle"></ion-icon> Live Leaderboards</li><li><ion-icon name="checkmark-circle"></ion-icon> Player Cards & Stats</li></ul></div>
+            <div class="feat-visual v2"></div>
+        </div>
+        <div class="feature-row">
+            <div class="feat-text"><h3>03. DATA INSIGHTS</h3><h4>Know Your Numbers</h4><p>Which day is your busiest? Who is your best customer? Get deep analytics to optimize pricing and increase venue utilization.</p><ul class="check-list"><li><ion-icon name="checkmark-circle"></ion-icon> Revenue Heatmaps</li><li><ion-icon name="checkmark-circle"></ion-icon> Customer Retention Reports</li></ul></div>
+            <div class="feat-visual v3"></div>
+        </div>
+    </div>
+</section>
+
+<section class="banner-cta"><div class="container"><h2>READY TO UPGRADE YOUR GAME?</h2><p>Join 500+ venues using Smashlive today.</p><button class="btn-lg black" style="margin-top: 1.5rem;">Get Started Free →</button></div></section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="ft-col"><a href="#" class="logo">SMASH<span>LIVE</span></a><p>The operating system for the sports world.</p></div><div class="ft-col"><h5>Product</h5><div class="footer-links-group"><a href="#">Smash App</a><a href="#">Management</a><a href="#">Pricing</a></div></div><div class="ft-col"><h5>Company</h5><div class="footer-links-group"><a href="#">About</a><a href="#">Careers</a><a href="#">Contact</a></div></div><div class="ft-col"><h5>Socials</h5><div class="social-icons"><ion-icon name="logo-instagram"></ion-icon><ion-icon name="logo-twitter"></ion-icon><ion-icon name="logo-linkedin"></ion-icon></div></div></div><div class="footer-bottom"><p>&copy; 2025 Smash Live Technologies — Modern. Intelligent. Green-first.</p></div></div></footer>
+
+<script>
+    // Tab switching logic
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panes = {
+        tournament: document.getElementById('pane-tournament'),
+        facility: document.getElementById('pane-facility'),
+        game: document.getElementById('pane-game'),
+        finance: document.getElementById('pane-finance'),
+        analytics: document.getElementById('pane-analytics'),
+        trainers: document.getElementById('pane-trainers')
+    };
+
+    function switchTab(tabId) {
+        Object.values(panes).forEach(pane => {
+            if (pane) pane.classList.remove('active-pane');
+        });
+        tabBtns.forEach(btn => btn.classList.remove('active'));
+        if (panes[tabId]) panes[tabId].classList.add('active-pane');
+        const activeBtn = Array.from(tabBtns).find(btn => btn.dataset.tab === tabId);
+        if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.dataset.tab;
+            switchTab(tabId);
+        });
+    });
+
+    // Mobile Menu Functionality - FIXED VERSION
+    document.addEventListener('DOMContentLoaded', function() {
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+        const mobileNavClose = document.getElementById('mobileNavClose');
+
+        // Check if elements exist
+        if (mobileMenuBtn && mobileNav && mobileNavOverlay && mobileNavClose) {
+            function openMobileMenu() {
+                mobileNav.classList.add('active');
+                mobileNavOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileMenu() {
+                mobileNav.classList.remove('active');
+                mobileNavOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            mobileMenuBtn.addEventListener('click', openMobileMenu);
+            mobileNavClose.addEventListener('click', closeMobileMenu);
+            mobileNavOverlay.addEventListener('click', closeMobileMenu);
+        } else {
+            console.log('Mobile menu elements not found');
+        }
+
+        // Mobile Dropdown Toggle
+        const mobileDropdownBtns = document.querySelectorAll('.mobile-dropdown-btn');
+        mobileDropdownBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const dropdownId = this.getAttribute('data-dropdown');
+                const dropdownContent = document.getElementById(`${dropdownId}-dropdown`);
+                if (dropdownContent) {
+                    dropdownContent.classList.toggle('active');
+                    const icon = this.querySelector('ion-icon');
+                    if (icon) {
+                        if (dropdownContent.classList.contains('active')) {
+                            icon.style.transform = 'rotate(180deg)';
+                        } else {
+                            icon.style.transform = 'rotate(0deg)';
+                        }
+                    }
+                }
+            });
+        });
+    });
+
+    // Demo button handlers
+    document.querySelectorAll('.btn-lg, .btn-nav, .cta-link').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            if(btn.classList.contains('cta-link')) e.preventDefault();
+            if(!btn.classList.contains('cta-link')) e.preventDefault();
+            alert('✨ Explore Smashlive solutions — book a personalized demo today!');
+        });
+    });
+</script>
+
+</body>
+</html>

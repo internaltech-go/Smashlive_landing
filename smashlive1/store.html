@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smash Live Store — Sports Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <!-- Inline SVG sprite -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2l2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4z"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10"/><path d="M17 4v5a5 5 0 0 1-10 0V4"/><path d="M19 5h1a2 2 0 0 1 0 4h-1"/><path d="M5 5H4a2 2 0 0 0 0 4h1"/>
+    </symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M7 7h2v2H7zM7 11h2v2H7zM7 15h2v2H7zM11 7h2v2h-2zM11 11h2v2h-2zM11 15h2v2h-2zM15 7h2v2h-2zM15 11h2v2h-2zM15 15h2v2h-2z"/>
+    </symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 2l1 3h12l1-3"/><path d="M2 7h20"/><path d="M4 7v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7"/>
+    </symbol>
+    <symbol id="i-credit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>
+    </symbol>
+    <symbol id="i-analytics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M3 3v18h18"/><rect x="7" y="8" width="3" height="7"/><rect x="12" y="5" width="3" height="10"/><rect x="17" y="10" width="3" height="5"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M20 6L9 17l-5-5"/>
+    </symbol>
+  </svg>
+
+  
+<header class="navbar glass">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">SMASH LIVE</a>
+    <nav class="navlinks">
+      <div class="dropdown">
+        <button class="dropbtn">Our Products</button>
+        <div class="dropdown-content">
+          <a href="organisation.html">Smash Live</a>
+          <a href="one.html">Smash Live One</a>
+          <a href="store.html">Smash Live Store</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropbtn">Our Solutions</button>
+        <div class="dropdown-content">
+          <a href="product-tournament.html">Tournament Management</a>
+          <a href="product-facility.html">Facility Management</a>
+          <a href="product-game.html">Game Manager</a>
+          <a href="product-finance.html">Finance & Payments</a>
+          <a href="product-analytics.html">Analytics & Insights</a>
+          <a href="product-trainers.html">Trainers Manager</a>
+          <a href="product-support.html">Support & Helpdesk</a>
+          <a href="product-compliance.html">Compliance</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="navlink">Pricing</a>
+      <div class="dropdown">
+        <button class="dropbtn">Company</button>
+        <div class="dropdown-content">
+          <a href="about.html">About Us</a>
+          <a href="#">Blog</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </nav>
+    <div class="cta">
+      <a class="btn primary" href="contact.html">Book a Demo</a>
+      <a class="btn ghost" href="contact.html">Sign Up</a>
+    </div>
+  </div>
+</header>
+
+  <script>
+    // Mobile menu toggle
+    (function(){
+      const header = document.currentScript.previousElementSibling;
+      const toggle = header.querySelector('.nav-toggle');
+      const nav = header.querySelector('.navlinks');
+      if(toggle) toggle.addEventListener('click', ()=> nav.classList.toggle('open'));
+    })();
+  </script>
+
+  <section class="page-hero">
+    <h1>Smash Live Store</h1>
+    <p class="muted">The store that <span class="accent">plays the game</span>.</p>
+  </section>
+  <section class="section">
+    <div class="two-col">
+      <div class="copy">
+        <div class="pill">Why Store?</div>
+        <h2>Built for <span class="accent">sports commerce</span>.</h2>
+        <p>Authentic brands, event‑linked promotions, and integrated analytics that connect products to performance.</p>
+        <ul class="checklist">
+          <li><svg class="i"><use href="#i-check"/></svg> Verified vendor onboarding</li>
+          <li><svg class="i"><use href="#i-check"/></svg> Tournament‑linked offers</li>
+          <li><svg class="i"><use href="#i-check"/></svg> Loyalty & wallet payouts</li>
+          <li><svg class="i"><use href="#i-check"/></svg> Partner dashboard & analytics</li>
+        </ul>
+      </div>
+      <div class="analytics glass">
+        <div class="chart"></div>
+        <div class="kpis">
+          <div class="kpi"><div class="k">AOV</div><div class="v">₹1,850</div></div>
+          <div class="kpi"><div class="k">Vendors</div><div class="v">124</div></div>
+          <div class="kpi"><div class="k">Orders</div><div class="v">32,441</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="store-grid">
+      <div class="product card"><div class="media"></div><div class="meta"><h4>Pro Racket X1</h4><div class="price">₹6,499</div></div><div class="row"><a class="btn ghost">Add to Cart</a><a class="btn primary">Buy</a></div></div>
+      <div class="product card"><div class="media"></div><div class="meta"><h4>Grips Pack (6)</h4><div class="price">₹699</div></div><div class="row"><a class="btn ghost">Add to Cart</a><a class="btn primary">Buy</a></div></div>
+      <div class="product card"><div class="media"></div><div class="meta"><h4>Court Shoes V3</h4><div class="price">₹4,299</div></div><div class="row"><a class="btn ghost">Add to Cart</a><a class="btn primary">Buy</a></div></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="cols">
+      <div class="col">
+        <div class="brand"><span class="dot"></span><span class="logo-text">SMASH LIVE</span></div>
+        <p class="muted">Play. Manage. Grow. The all‑in‑one sports platform.</p>
+      </div>
+      <div class="col">
+        <div class="h">Product</div>
+        <a href="user.html">Players</a>
+        <a href="organisation.html">Suite</a>
+        <a href="store.html">Store</a>
+      </div>
+      <div class="col">
+        <div class="h">Company</div>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+      <div class="col">
+        <div class="h">Legal</div>
+        <a>Privacy</a>
+        <a>Terms</a>
+        <a>Security</a>
+      </div>
+    </div>
+    <div class="footbar">
+      <div>© <span id="year"></span> Smash Live</div>
+      <div class="links"><a>LinkedIn</a><a>Instagram</a><a>X</a><a>YouTube</a></div>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear()</script>
+</body>
+</html>

@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Pricing | SMASH LIVE — Plans for Every Sports Business</title>
+    <!-- Fonts: Inter primary, Syne for headlines -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FEFCF7;
+            color: #1C241F;
+            line-height: 1.45;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --green-primary: #1E7846;
+            --green-accent: #44A566;
+            --green-subtle: rgba(30, 120, 70, 0.06);
+            --border-soft: #EBF0E6;
+            --card-bg: #FFFFFF;
+            --text-primary: #1C241F;
+            --text-secondary: #5C6F63;
+            --card-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 24px 40px -16px rgba(30,120,70,0.15);
+            --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        h1, h2, .logo {
+            font-family: 'Syne', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .text-volt { color: var(--green-primary); }
+
+        /* Buttons */
+       .btn-nav {
+            padding: 0.6rem 1.6rem;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-nav.primary {
+            background: var(--green-primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(30,120,70,0.2);
+        }
+        .btn-nav.primary:hover {
+            background: #15663e;
+            transform: translateY(-1px);
+        }
+        .btn-nav.outline {
+            border: 1px solid #D0D9CE;
+            color: #2B352F;
+            background: transparent;
+            margin-right: 0.5rem;
+        }
+        .btn-nav.outline:hover {
+            border-color: var(--green-primary);
+            background: var(--green-subtle);
+        }
+        .btn-lg {
+            padding: 0.9rem 2.2rem;
+            border-radius: 48px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-lg.primary {
+            background: var(--green-primary);
+            color: white;
+            box-shadow: 0 6px 14px rgba(30,120,70,0.2);
+        }
+        .btn-lg.primary:hover {
+            background: #115e39;
+            transform: translateY(-2px);
+        }
+        .btn-lg.black {
+            background: #112017;
+            color: white;
+        }
+
+        /* Navbar - Responsive with Hamburger Menu */
+        .navbar {
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            background: rgba(254, 252, 247, 0.96);
+            backdrop-filter: blur(14px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: #151F19;
+            letter-spacing: -0.02em;
+            flex-shrink: 0;
+            z-index: 1001;
+        }
+        .logo span { color: var(--green-primary); }
+        
+        /* Desktop Navigation */
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #2B352F;
+            z-index: 1001;
+            padding: 0.5rem;
+        }
+        
+        /* Mobile Navigation Overlay */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: #FFFFFF;
+            z-index: 1002;
+            transition: left 0.3s ease;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            padding: 5rem 1.5rem 2rem;
+        }
+        
+        .mobile-nav.active {
+            left: 0;
+        }
+       
+        
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mobile-nav-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #2B352F;
+        }
+        
+        .mobile-nav .nav-item-mobile {
+            display: block;
+            padding: 1rem 0;
+            text-decoration: none;
+            color: #2B352F;
+            font-weight: 500;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        
+        .mobile-dropdown {
+            margin: 0.5rem 0;
+        }
+        
+        .mobile-dropdown-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1rem 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #2B352F;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        
+        .mobile-dropdown-content {
+            display: none;
+            padding-left: 1rem;
+            background: var(--green-subtle);
+            border-radius: 16px;
+            margin: 0.5rem 0;
+        }
+        
+        .mobile-dropdown-content.active {
+            display: block;
+        }
+        
+        .mobile-dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.8rem 1rem;
+            text-decoration: none;
+            color: #2E3A33;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 12px;
+        }
+        
+        .mobile-dropdown-content a ion-icon {
+            font-size: 1.2rem;
+            color: var(--green-primary);
+        }
+        
+        .mobile-nav-actions {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .mobile-nav-actions .btn-nav {
+            text-align: center;
+        }
+        
+        .dropbtn, .nav-item {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .dropbtn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Inter', sans-serif;
+            color: #2B352F;
+            transition: color 0.2s;
+            padding: 0.4rem 0;
+        }
+        .nav-item {
+            text-decoration: none;
+            color: #2B352F;
+        }
+        
+         .nav-item.active {
+            font-weight: 600;
+            color : #1E7846;
+
+        }
+        .nav-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-content {
+            position: absolute;
+            top: 2.8rem;
+            left: -1.5rem;
+            background: #FFFFFF;
+            border-radius: 28px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.12);
+            padding: 0.9rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.92) translateY(-8px);
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid var(--border-soft);
+            min-width: 240px;
+            z-index: 100;
+        }
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+        }
+        .dropdown.solutions-drop .dropdown-content {
+            min-width: 580px;
+            padding: 1.2rem;
+        }
+        .mega-two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.3rem;
+        }
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.7rem 1rem;
+            text-decoration: none;
+            color: #2E3A33;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 18px;
+            transition: all 0.25s ease;
+        }
+        .dropdown-content a ion-icon {
+            font-size: 1.25rem;
+            color: var(--green-primary);
+            min-width: 24px;
+        }
+        .dropdown-content a:hover {
+            background: var(--green-subtle);
+            color: var(--green-primary);
+            transform: translateX(6px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+            .nav-actions {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .container {
+                padding: 0 24px;
+            }
+            h1 {
+                font-size: 2.8rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .pane-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .feature-row {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+            .tabs-container {
+                justify-content: flex-start;
+                overflow-x: auto;
+            }
+            .tab-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            .hero-section {
+                padding: 2rem 0 3rem;
+            }
+            .products-section {
+                padding: 2rem 0;
+            }
+            .why-section {
+                padding: 2rem 0 3rem;
+            }
+            .banner-cta {
+                padding: 2.5rem 0;
+            }
+            .banner-cta h2 {
+                font-size: 1.8rem;
+            }
+            .app-section h2 {
+                font-size: 1.5rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-links-group a {
+                width: 100%;
+                text-align: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+            .hero-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+       
+
+        /* Pricing Header */
+        .pricing-header {
+            padding: 120px 20px 50px;
+            text-align: center;
+            background: linear-gradient(135deg, #F9FCF6 0%, #FEFCF7 100%);
+        }
+        .pricing-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        .pricing-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 550px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.5;
+        }
+        
+        /* Toggle Switch */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 2.5rem;
+        }
+        .toggle-label {
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #E4ECE0;
+            transition: 0.3s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: var(--green-primary);
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: var(--green-primary);
+        }
+        input:checked + .slider:before {
+            transform: translateX(24px);
+            background-color: white;
+        }
+        .save-badge {
+            background: var(--green-subtle);
+            color: var(--green-primary);
+            padding: 3px 10px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* Pricing Cards */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 24px;
+        }
+        .price-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 28px;
+            padding: 1.8rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        .price-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--green-primary);
+        }
+        .price-card.featured {
+            border: 2px solid var(--green-primary);
+            background: linear-gradient(135deg, #FFFFFF 0%, #FCFEF9 100%);
+        }
+        .popular-badge {
+            position: absolute;
+            top: -11px;
+            left: 1.5rem;
+            background: var(--green-primary);
+            color: white;
+            padding: 0.2rem 0.9rem;
+            border-radius: 100px;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+        .card-price {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin: 1rem 0;
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+            font-family: 'Trebuchet MS', sans-serif;
+        }
+        .card-price span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            font-family: 'Inter', sans-serif;
+        }
+        .feature-list {
+            list-style: none;
+            margin: 1.2rem 0;
+            flex-grow: 1;
+        }
+        .feature-list li {
+            color: var(--text-secondary);
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+        .feature-list li ion-icon {
+            color: var(--green-primary);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .btn-price {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 60px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+        }
+        .btn-price.outline {
+            border: 1px solid var(--border-soft);
+            color: var(--text-primary);
+            background: transparent;
+        }
+        .btn-price.outline:hover {
+            border-color: var(--green-primary);
+            background: var(--green-subtle);
+        }
+        .btn-price.primary {
+            background: var(--green-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30,120,70,0.15);
+        }
+        .btn-price.primary:hover {
+            background: #146a3e;
+            transform: translateY(-2px);
+        }
+
+        /* Comparison Table */
+        .compare-section {
+            max-width: 1050px;
+            margin: 3rem auto;
+            padding: 0 24px;
+        }
+        .compare-section h2 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+        }
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+        }
+        .compare-table th {
+            padding: 1.2rem 1.2rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            background: var(--green-subtle);
+            text-align: left;
+            font-family: 'Syne', sans-serif;
+        }
+        .compare-table td {
+            padding: 0.9rem 1.2rem;
+            border-bottom: 1px solid var(--border-soft);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        .compare-table tr:last-child td {
+            border-bottom: none;
+        }
+        .compare-table tr:hover td {
+            background: var(--green-subtle);
+            color: var(--text-primary);
+        }
+        .check-icon { color: var(--green-primary); font-size: 1.1rem; }
+        .dash-icon { color: #C0D0C0; font-size: 1.1rem; }
+
+        /* FAQ Section - Enhanced with smooth transitions */
+        .faq-section {
+            max-width: 750px;
+            margin: 4rem auto;
+            padding: 0 24px;
+        }
+        .faq-section h2 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--border-soft);
+            padding: 1rem 0;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+       
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.2rem 0;
+        }
+        .faq-answer {
+            color: var(--text-secondary);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.33, 1, 0.68, 1), margin-top 0.3s ease, opacity 0.3s ease;
+            margin-top: 0;
+            line-height: 1.5;
+            font-size: 0.9rem;
+            opacity: 0;
+            visibility: visible;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 240px;      /* Enough for all answers */
+            margin-top: 0.8rem;
+            opacity: 1;
+        }
+        .faq-item ion-icon {
+            transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+        .faq-item.active ion-icon {
+            transform: rotate(45deg);
+            color: var(--green-primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: #FCF9F2;
+            padding: 3.5rem 0 2rem;
+            border-top: 1px solid var(--border-soft);
+            margin-top: 3rem;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 48px;
+            display: grid;
+            grid-template-columns: 2.5fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .footer-brand .logo {
+            font-size: 1.5rem;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            line-height: 1.4;
+        }
+        .footer-col h5 {
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+        }
+        .footer-col a {
+            display: block;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 0.7rem;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+        .footer-col a:hover { color: var(--green-primary); }
+        .social-icons { display: flex; gap: 1rem; margin-top: 0.3rem; }
+        .social-icons ion-icon { font-size: 1.3rem; color: var(--text-secondary); cursor: pointer; transition: 0.2s; }
+        .social-icons ion-icon:hover { color: var(--green-primary); }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2.5rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-soft);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                text-align: center;
+                padding: 0 24px;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">SMASH<span>LIVE</span></a>
+        
+        <!-- Desktop Navigation -->
+        <div class="nav-links">
+            <div class="dropdown">
+                <button class="dropbtn">Our Products ⌵</button>
+                <div class="dropdown-content">
+                    <a href="smashliveapp.html"><ion-icon name="phone-portrait-outline"></ion-icon> Smashlive App</a>
+                    <a href="one.html"><ion-icon name="hardware-chip-outline"></ion-icon> Smashlive One</a>
+                    <a href="store.html"><ion-icon name="storefront-outline"></ion-icon> Smashlive Stores</a>
+                    <a href="ads.html"><ion-icon name="megaphone-outline"></ion-icon> Smashlive Ads</a></div></div>
+            <div class="dropdown solutions-drop">
+                <button class="dropbtn">Our Solutions ⌵</button>  
+                <div class="dropdown-content">
+                    <div class="mega-two-column">
+                        <a href="product-tournament.html"><ion-icon name="trophy-outline"></ion-icon> Tournament Management</a>
+                        <a href="product-facility.html"><ion-icon name="business-outline"></ion-icon> Facility Management</a>
+                        <a href="product-game.html"><ion-icon name="game-controller-outline"></ion-icon> Game Manager</a>
+                        <a href="product-finance.html"><ion-icon name="card-outline"></ion-icon> Finance & Payments</a>
+                        <a href="product-analytics.html"><ion-icon name="stats-chart-outline"></ion-icon> Analytics & Insights</a>
+                        <a href="product-trainers.html"><ion-icon name="people-outline"></ion-icon> Trainers Manager</a>
+                        <a href="product-support.html"><ion-icon name="chatbubbles-outline"></ion-icon> Support & Helpdesk</a>
+                        <a href="product-compliance.html"><ion-icon name="shield-checkmark-outline"></ion-icon> Compliance</a>
+                    </div>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">Company ⌵</button>
+                <div class="dropdown-content">
+                    <a href="about.html"><ion-icon name="information-circle-outline"></ion-icon> About Us</a>
+                    <a href="blogs.html"><ion-icon name="newspaper-outline"></ion-icon> Blog</a>
+                    <a href="contact.html"><ion-icon name="mail-outline"></ion-icon> Contact Us</a>
+                </div></div>
+            <a href="pricing.html" class="nav-item active">Pricing</a>
+        </div>
+        
+        <div class="nav-actions">
+            <a href="#" class="btn-nav outline">Request Demo</a>
+            <a href="#" class="btn-nav primary">Sign Up</a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <ion-icon name="menu-outline"></ion-icon>
+        </button>
+    </div>
+</nav>
+
+
+<!-- Mobile Navigation Overlay -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+<!-- Mobile Navigation Menu -->
+<div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose">
+        <ion-icon name="close-outline"></ion-icon>
+    </button>
+    
+    <div class="mobile-dropdown">
+        <button class="mobile-dropdown-btn" data-dropdown="products">
+            Our Products <ion-icon name="chevron-down-outline"></ion-icon>
+        </button>
+        <div class="mobile-dropdown-content" id="products-dropdown">
+           <a href="smashliveapp.html"><ion-icon name="phone-portrait-outline"></ion-icon> Smashlive App</a>
+        <a href="one.html"><ion-icon name="hardware-chip-outline"></ion-icon> Smashlive One</a>
+        <a href="store.html"><ion-icon name="storefront-outline"></ion-icon> Smashlive Stores</a>
+        <a href="ads.html"><ion-icon name="megaphone-outline"></ion-icon> Smashlive Ads</a>
+     </div>
+    </div>
+    
+    <div class="mobile-dropdown">
+        <button class="mobile-dropdown-btn" data-dropdown="solutions">
+            Our Solutions <ion-icon name="chevron-down-outline"></ion-icon>
+        </button>
+        <div class="mobile-dropdown-content" id="solutions-dropdown">
+            <a href="product-tournament.html"><ion-icon name="trophy-outline"></ion-icon> Tournament Management</a>
+            <a href="product-facility.html"><ion-icon name="business-outline"></ion-icon> Facility Management</a>
+            <a href="product-game.html"><ion-icon name="game-controller-outline"></ion-icon> Game Manager</a>
+            <a href="product-finance.html"><ion-icon name="card-outline"></ion-icon> Finance & Payments</a>
+            <a href="product-analytics.html"><ion-icon name="stats-chart-outline"></ion-icon> Analytics & Insights</a>
+            <a href="product-trainers.html"><ion-icon name="people-outline"></ion-icon> Trainers Manager</a>
+            <a href="product-support.html"><ion-icon name="chatbubbles-outline"></ion-icon> Support & Helpdesk</a>
+            <a href="product-compliance.html"><ion-icon name="shield-checkmark-outline"></ion-icon> Compliance</a>
+        </div>
+    </div>
+    
+    <div class="mobile-dropdown">
+        <button class="mobile-dropdown-btn" data-dropdown="company">
+            Company <ion-icon name="chevron-down-outline"></ion-icon>
+        </button>
+        <div class="mobile-dropdown-content" id="company-dropdown">
+            <a href="about.html"><ion-icon name="information-circle-outline"></ion-icon> About Us</a>
+        <a href="blogs.html"><ion-icon name="newspaper-outline"></ion-icon> Blog</a>
+        <a href="contact.html"><ion-icon name="mail-outline"></ion-icon> Contact Us</a>
+    </div>
+    </div>
+    
+    <a href="pricing.html" class="nav-item-mobile">Pricing</a>
+    
+    <div class="mobile-nav-actions">
+        <a href="#" class="btn-nav outline">Request Demo</a>
+        <a href="#" class="btn-nav primary">Sign Up</a>
+    </div>
+</div>
+
+
+<header class="pricing-header">
+    <h1>Plans for every <span class="text-volt">sports ambition</span></h1>
+    <p>From individual athletes to sports venues. Choose the plan that matches your goals.</p>
+    
+    <div class="toggle-container">
+        <span class="toggle-label">Monthly</span>
+        <label class="switch">
+            <input type="checkbox" id="priceToggle">
+            <span class="slider"></span>
+        </label>
+        <span class="toggle-label">Annually</span>
+        <span class="save-badge">Save 20%</span>
+    </div>
+</header>
+
+<div class="pricing-grid">
+    <div class="price-card">
+        <h3 class="card-title">Starter</h3>
+        <p class="card-desc">Perfect for athletes and casual players.</p>
+        <div class="card-price" id="starterPrice">$0<span>/month</span></div>
+        <ul class="feature-list">
+            <li><ion-icon name="checkmark-circle"></ion-icon> Personal Sports Profile</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> Basic Court Booking</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> Join 1 Tournament / month</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> Community Feed Access</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> Basic Match Stats</li>
+        </ul>
+        <a href="#" class="btn-price outline">Get Started Free</a>
+    </div>
+
+    <div class="price-card featured">
+        <div class="popular-badge">🔥 MOST POPULAR</div>
+        <h3 class="card-title">Athlete Pro</h3>
+        <p class="card-desc">Elite tools for serious competitors.</p>
+        <div class="card-price" id="proPrice">$29<span>/month</span></div>
+        <ul class="feature-list">
+            <li><ion-icon name="checkmark-circle"></ion-icon> Priority Slot Booking</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> Unlimited Tournament Entries</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> Advanced Performance Analytics</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> 15% Discount on Gear</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> Ad-free Experience</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> Personal Match Highlights</li>
+        </ul>
+        <a href="#" class="btn-price primary">Go Pro Now</a>
+    </div>
+
+    <div class="price-card">
+        <h3 class="card-title">SmashOne</h3>
+        <p class="card-desc">Complete ERP for sports facilities.</p>
+        <div class="card-price" id="enterprisePrice">$149<span>/month</span></div>
+        <ul class="feature-list">
+            <li><ion-icon name="checkmark-circle"></ion-icon> Full Facility Management Suite</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> Custom Branded Portal</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> Advanced Tournament Engine</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> 24/7 Priority Support</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> API Access & Integrations</li>
+            <li><ion-icon name="checkmark-circle"></ion-icon> Multi-location Management</li>
+        </ul>
+        <a href="#" class="btn-price outline">Contact Sales</a>
+    </div>
+</div>
+
+<section class="compare-section">
+    <h2>Compare <span class="text-volt">Features</span></h2>
+    <table class="compare-table">
+        <thead>
+            <tr><th>Core Features</th><th>Starter</th><th>Athlete Pro</th><th>SmashOne</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Court & Facility Booking</td><td><ion-icon name="checkmark" class="check-icon"></ion-icon></td><td><ion-icon name="checkmark" class="check-icon"></ion-icon></td><td><ion-icon name="checkmark" class="check-icon"></ion-icon></td></tr>
+            <tr><td>Tournaments Access</td><td>1 / month</td><td>Unlimited</td><td>Unlimited + Custom</td></tr>
+            <tr><td>Performance Analytics</td><td>Basic</td><td>Advanced</td><td>Enterprise + AI</td></tr>
+            <tr><td>Ad-Free Experience</td><td><ion-icon name="remove" class="dash-icon"></ion-icon></td><td><ion-icon name="checkmark" class="check-icon"></ion-icon></td><td><ion-icon name="checkmark" class="check-icon"></ion-icon></td></tr>
+            <tr><td>Custom Branded Store</td><td><ion-icon name="remove" class="dash-icon"></ion-icon></td><td><ion-icon name="remove" class="dash-icon"></ion-icon></td><td><ion-icon name="checkmark" class="check-icon"></ion-icon></td></tr>
+            <tr><td>API & Integrations</td><td><ion-icon name="remove" class="dash-icon"></ion-icon></td><td><ion-icon name="remove" class="dash-icon"></ion-icon></td><td><ion-icon name="checkmark" class="check-icon"></ion-icon></td></tr>
+            <tr><td>Priority Support</td><td><ion-icon name="remove" class="dash-icon"></ion-icon></td><td>Email Support</td><td>24/7 Dedicated</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- FAQ Section with Smooth Dropdown & Animation -->
+<section class="faq-section">
+    <h2>Frequently Asked <span class="text-volt">Questions</span></h2>
+    <div class="faq-item">
+        <div class="faq-question">Can I switch plans later? <ion-icon name="add-outline"></ion-icon></div>
+        <div class="faq-answer">Absolutely! You can upgrade, downgrade, or cancel at any time. Changes take effect immediately with prorated billing.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">What sports does Smashlive support? <ion-icon name="add-outline"></ion-icon></div>
+        <div class="faq-answer">We support 50+ sports including Badminton, Tennis, Cricket, Soccer, Padel, Basketball, Pickleball, and more.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">Is there a free trial for SmashOne? <ion-icon name="add-outline"></ion-icon></div>
+        <div class="faq-answer">Yes! Facility owners get a 14-day full-access trial with all SmashOne features. No credit card required.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">Do you offer custom enterprise pricing? <ion-icon name="add-outline"></ion-icon></div>
+        <div class="faq-answer">Yes, for multi-location chains and sports federations we offer tailored pricing. Contact our sales team.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">Can I integrate with my existing website? <ion-icon name="add-outline"></ion-icon></div>
+        <div class="faq-answer">SmashOne includes full API access. We also offer white-label solutions for complete branding.</div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">SMASH<span>LIVE</span></a>
+            <p>The operating system for the sports world.</p>
+        </div>
+        <div class="footer-col"><h5>Product</h5><a href="#">Smash App</a><a href="#">Management</a><a href="#">Pricing</a></div>
+        <div class="footer-col"><h5>Company</h5><a href="#">About</a><a href="#">Careers</a><a href="#">Contact</a></div>
+        <div class="footer-col"><h5>Socials</h5><div class="social-icons"><ion-icon name="logo-instagram"></ion-icon><ion-icon name="logo-twitter"></ion-icon><ion-icon name="logo-linkedin"></ion-icon></div></div>
+    </div>
+    <div class="footer-bottom">&copy; 2025 Smash Live Technologies. Built for the future of sports.</div>
+</footer>
+
+<script>
+    // Mobile Menu Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+        const mobileNavClose = document.getElementById('mobileNavClose');
+
+        if (mobileMenuBtn && mobileNav && mobileNavOverlay && mobileNavClose) {
+            function openMobileMenu() { mobileNav.classList.add('active'); mobileNavOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+            function closeMobileMenu() { mobileNav.classList.remove('active'); mobileNavOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+            mobileMenuBtn.addEventListener('click', openMobileMenu);
+            mobileNavClose.addEventListener('click', closeMobileMenu);
+            mobileNavOverlay.addEventListener('click', closeMobileMenu);
+        }
+
+        // Mobile Dropdown Toggle
+        const mobileDropdownBtns = document.querySelectorAll('.mobile-dropdown-btn');
+        mobileDropdownBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const dropdownId = this.getAttribute('data-dropdown');
+                const dropdownContent = document.getElementById(`${dropdownId}-dropdown`);
+                if (dropdownContent) {
+                    dropdownContent.classList.toggle('active');
+                    const icon = this.querySelector('ion-icon');
+                    if (icon) icon.style.transform = dropdownContent.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+                }
+            });
+        });
+
+        // Pricing Toggle (annual/monthly demo)
+        const toggleCheckbox = document.getElementById('priceToggle');
+        if (toggleCheckbox) {
+            const proPrice = document.getElementById('proPrice');
+            const enterprisePrice = document.getElementById('enterprisePrice');
+            function updatePrices() {
+                if (toggleCheckbox.checked) {
+                    if(proPrice) proPrice.innerHTML = '$23<span>/month</span>';   // 20% off
+                    if(enterprisePrice) enterprisePrice.innerHTML = '$119<span>/month</span>';
+                } else {
+                    if(proPrice) proPrice.innerHTML = '$29<span>/month</span>';
+                    if(enterprisePrice) enterprisePrice.innerHTML = '$149<span>/month</span>';
+                }
+            }
+            toggleCheckbox.addEventListener('change', updatePrices);
+            updatePrices();
+        }
+
+        // ========== FAQ ACCORDION WITH SMOOTH ANIMATION & TRANSITION ==========
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const questionDiv = item.querySelector('.faq-question');
+            const answerDiv = item.querySelector('.faq-answer');
+            const iconSpan = questionDiv.querySelector('ion-icon');
+            
+            // Set initial state: collapsed, max-height 0, opacity 0
+            answerDiv.style.maxHeight = '0px';
+            answerDiv.style.opacity = '0';
+            answerDiv.style.marginTop = '0px';
+            
+            questionDiv.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items for better UX (optional but clean)
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                        const otherAnswer = otherItem.querySelector('.faq-answer');
+                        const otherIcon = otherItem.querySelector('.faq-question ion-icon');
+                        if (otherAnswer) {
+                            otherAnswer.style.maxHeight = '0px';
+                            otherAnswer.style.opacity = '0';
+                            otherAnswer.style.marginTop = '0px';
+                        }
+                        if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+                    }
+                });
+                
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                    // Force reflow for smooth transition
+                    answerDiv.style.maxHeight = answerDiv.scrollHeight + 'px';
+                    answerDiv.style.opacity = '1';
+                    answerDiv.style.marginTop = '0.8rem';
+                    if (iconSpan) iconSpan.style.transform = 'rotate(45deg)';
+                } else {
+                    item.classList.remove('active');
+                    answerDiv.style.maxHeight = '0px';
+                    answerDiv.style.opacity = '0';
+                    answerDiv.style.marginTop = '0px';
+                    if (iconSpan) iconSpan.style.transform = 'rotate(0deg)';
+                }
+            });
+            
+            // Ensure initial styles after any dynamic content (like page load)
+            if (!item.classList.contains('active')) {
+                answerDiv.style.maxHeight = '0px';
+                answerDiv.style.opacity = '0';
+                answerDiv.style.marginTop = '0px';
+            } else {
+                answerDiv.style.maxHeight = answerDiv.scrollHeight + 'px';
+                answerDiv.style.opacity = '1';
+                if (iconSpan) iconSpan.style.transform = 'rotate(45deg)';
+            }
+        });
+        
+        // Also handle resize to adjust max-height if window resizes while active (for robust UX)
+        window.addEventListener('resize', () => {
+            document.querySelectorAll('.faq-item.active').forEach(activeItem => {
+                const answerDiv = activeItem.querySelector('.faq-answer');
+                if (answerDiv && answerDiv.style.maxHeight !== '0px') {
+                    answerDiv.style.maxHeight = answerDiv.scrollHeight + 'px';
+                }
+            });
+        });
+    });
+
+    // Demo button handlers
+    document.querySelectorAll('.btn-lg, .btn-nav, .cta-link, .btn-price').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            if(!btn.classList.contains('cta-link')) e.preventDefault();
+            alert('✨ Explore Smashlive solutions — book a personalized demo today!');
+        });
+    });
+</script>
+</body>
+</html>
